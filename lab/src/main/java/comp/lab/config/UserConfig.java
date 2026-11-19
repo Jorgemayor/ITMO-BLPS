@@ -5,6 +5,7 @@ import comp.lab.repositories.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -19,13 +20,14 @@ public class UserConfig {
             CityRepository cityRepository,
             RegionRepository regionRepository,
             SectionRepository sectionRepository,
-            AdvertisementRepository advertisementRepository
+            AdvertisementRepository advertisementRepository,
+            PasswordEncoder passwordEncoder
     ) {
         return args -> {
             UserEntity admin = new UserEntity(
                     "admin",
                     "admin@mail.com",
-                    "admin",
+                    passwordEncoder.encode("admin"),
                     Role.ADMIN,
                     LocalDate.of(2000, Month.MAY, 19)
             );
@@ -33,14 +35,14 @@ public class UserConfig {
             UserEntity user1 = new UserEntity(
                     "user1",
                     "user1@mail.com",
-                    "user",
+                    passwordEncoder.encode("user"),
                     LocalDate.of(2000, Month.JANUARY, 5)
             );
 
             UserEntity user2 = new UserEntity(
                     "user2",
                     "user2@mail.com",
-                    "user",
+                    passwordEncoder.encode("user"),
                     LocalDate.of(2000, Month.JUNE, 5)
             );
 

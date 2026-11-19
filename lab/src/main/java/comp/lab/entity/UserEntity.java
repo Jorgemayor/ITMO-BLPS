@@ -1,6 +1,5 @@
 package comp.lab.entity;
 
-import comp.lab.security.WebSecurityConfig;
 import jakarta.persistence.*;
 
 import jakarta.validation.constraints.NotNull;
@@ -63,16 +62,15 @@ public class UserEntity {
     public UserEntity(String name, String email, String password, LocalDate dob) {
         this.name = name;
         this.email = email;
-        this.password = WebSecurityConfig.passwordEncoder().encode(password);
+        this.password = password;
         this.dob = dob;
-
         this.role = Role.USER;
     }
 
     public UserEntity(String name, String email, String password, Role role, LocalDate dob) {
         this.name = name;
         this.email = email;
-        this.password = WebSecurityConfig.passwordEncoder().encode(password);
+        this.password = password;
         this.role = role;
         this.dob = dob;
     }
