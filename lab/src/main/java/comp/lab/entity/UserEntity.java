@@ -1,6 +1,5 @@
-package comp.lab.model;
+package comp.lab.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import jakarta.validation.constraints.NotNull;
@@ -24,7 +23,7 @@ import java.util.Set;
         @UniqueConstraint(columnNames = "email")
     }
 )
-public class User {
+public class UserEntity {
     @Id
     @SequenceGenerator(
             name = "users_sequence",
@@ -42,7 +41,6 @@ public class User {
     @Pattern(regexp = "^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
     private String email;
 
-    @JsonIgnore
     private String password;
 
     @Transient
@@ -55,22 +53,21 @@ public class User {
 
     @OneToMany(mappedBy = "id", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @ToString.Exclude
-    private Set<Advertisement> advertisements = new HashSet<>();
+    private Set<AdvertisementEntity> advertisementEntities = new HashSet<>();
 
-    public User() {
+    public UserEntity() {
         role = Role.INACTIVE;
     }
 
-    public User(String name, String email, String password, LocalDate dob) {
+    public UserEntity(String name, String email, String password, LocalDate dob) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.dob = dob;
-
         this.role = Role.USER;
     }
 
-    public User(String name, String email, String password, Role role, LocalDate dob) {
+    public UserEntity(String name, String email, String password, Role role, LocalDate dob) {
         this.name = name;
         this.email = email;
         this.password = password;
